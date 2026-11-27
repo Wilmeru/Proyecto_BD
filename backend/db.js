@@ -4,7 +4,7 @@ const mysql = require('mysql2');
 //Configuracion de la conexion de la BD
 
  const host = process.env.DB_HOST  || "localhost";
- const port =  Number (process.env.DB_PORT) || 33006;
+ const port =  Number (process.env.DB_PORT) || 3306;
  const user = process.env.DB_USER || "root";
  const password = process.env.DB_PASSWORD || "";
  const database = process.env.DB_NAME || "tienda";
