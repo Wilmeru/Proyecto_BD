@@ -1,5 +1,8 @@
-const API_URL = "https://proyecto-bd-2-6n57.onrender.com";
-
+const API_URL = window.location.hostname === "localhost" || 
+                window.location.hostname === "127.0.0.2" ||
+                window.location.hostname === "file:" 
+            ? "https://localhost:3000"
+            : "https://proyecto-bd-2-6n57.onrender.com"
 
 const listaMensajes = document.getElementById("listaMensajes");
 const mensajeId = document.getElementById("mensajeId");

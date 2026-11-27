@@ -13,20 +13,24 @@
     rel="stylesheet" />
 
   <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="../navbar.css" />
 </head>
 
 <body>
-  <!-- ===== BARRA DE NAVEGACIÓN (NAVBAR) ===== -->
-  <header class="navbar">
-    <div class="contenedor nav-contenido">
-      <a href="index.html" class="logo"> Mi<strong>Tienda</strong></a>
-      <nav class="nav-links">
-        <a href="../index.html">Inicio</a>
-        <a href="#productos">Productos</a>
-        <a href="contacto.html">Contacto</a>
-      </nav>
-    </div>
-  </header>
+  <div class="navbar-wrapper">
+    <nav class="navbar">
+      <a href="../index.html" class="logo">
+        <span class="logo-dot"></span>
+        Mi<span>Tienda</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="../index.html">Inicio</a></li>
+        <li><a href="../productos/index.html">Productos</a></li>
+        <li><a href="contacto.html" class="active">Contacto</a></li>
+        <li><a href="../resenas/resenas.html">Reseñas</a></li>
+      </ul>
+    </nav>
+  </div>
 
   <!-- ===== CONTENIDO PRINCIPAL ===== -->
   <main class="contenedor" id="inicio">
