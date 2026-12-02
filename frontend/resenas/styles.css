@@ -131,6 +131,7 @@ label {
 }
 
 input,
+select,
 textarea {
     font-family: inherit;
     font-size: 0.95rem;
@@ -142,6 +143,7 @@ textarea {
 }
 
 input:focus,
+select:focus,
 textarea:focus {
     border-color: #2563eb;
     box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
@@ -264,6 +266,59 @@ textarea:focus {
 
 .btn-eliminar:hover {
     background-color: #fca5a5;
+}
+
+.lista-resenas {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 15px;
+}
+
+.resena {
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 16px;
+}
+
+.resena-cabecera {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 8px;
+}
+
+.resena h3 {
+    color: #0f172a;
+    font-size: 1.05rem;
+}
+
+.resena-calificacion {
+    color: #d97706;
+    white-space: nowrap;
+}
+
+.resena-cliente,
+.resena-comentario,
+.resena-detalles {
+    color: #64748b;
+    font-size: 0.9rem;
+    margin-bottom: 8px;
+}
+
+.resena-etiquetas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 10px 0;
+}
+
+.etiqueta {
+    background-color: #e0e7ff;
+    color: #3730a3;
+    border-radius: 999px;
+    padding: 4px 8px;
+    font-size: 0.78rem;
 }
 
 /* --- Sección Contacto --- */
