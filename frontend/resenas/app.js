@@ -32,9 +32,12 @@ async function cargarResenas() {
 
   try {
     const respuesta = await fetch(`${API_URL}/resenas`);
-    if (!respuesta.ok) throw new Error(`HTTP ${respuesta.status}`);
+    const datos = await respuesta.json().catch(() => null);
+    if (!respuesta.ok) {
+      throw new Error(datos?.mensaje || `HTTP ${respuesta.status}`);
+    }
 
-    const resenas = await respuesta.json();
+    const resenas = datos;
     resenasMemoria = Array.isArray(resenas) ? resenas : [];
     listaResenas.innerHTML = "";
 
@@ -88,7 +91,7 @@ async function cargarResenas() {
   } catch (error) {
     console.error("Error al cargar las reseñas:", error);
     listaResenas.innerHTML =
-      "<p style='color: #dc2626;'>Error al conectar con el servidor para obtener las reseñas.</p>";
+      `<p style='color: #dc2626;'>${escaparHtml(error.message || "Error al conectar con el servidor para obtener las reseñas.")}</p>`;
   }
 }
 

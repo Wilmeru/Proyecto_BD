@@ -7,6 +7,10 @@ const {subirImagenCloudinary} = require("./cloudinary"); // Servicio de imagen e
  
 const app = express();
 
+function mongoEstaDisponible() {
+  return Resena.db.readyState === 1;
+}
+
 // Middlewares globales
 app.use(cors()); // Permitir peticiones desde el frontend
 
@@ -37,6 +41,12 @@ conexion.query("SHOW COLUMNS FROM productos LIKE  'imagen_url'",
 // Ruta de prueba
 app.get("/", (req, res) => {
   res.send("Servidor funcionando correctamente");
+});
+
+app.get("/health/mongo", (req, res) => {
+  res.status(mongoEstaDisponible() ? 200 : 503).json({
+    mongodb: mongoEstaDisponible() ? "connected" : "disconnected",
+  });
 });
 
 // 1. Obtener todos los productos (READ)
@@ -238,10 +248,15 @@ app.delete("/contactos/:id", (req, res) => {
 // 8. Obtener todas las reseñas (READ)
 app.get("/resenas", async(req, res)=> {
   try {
+    if (!mongoEstaDisponible()) {
+      return res.status(503).json({
+        mensaje: "MongoDB no está disponible. Verifica MONGO_URI y el acceso desde Render.",
+      });
+    }
     const resenas = await Resena.find().sort({ fecha: -1});
     res.json(resenas);
   } catch (error){
-    console.error("Error al consultar las reseñas");
+    console.error("Error al consultar las reseñas:", error);
     res.status(500).json({mensaje: "Error al consultar las reseñas"});
   }
 });
@@ -250,6 +265,11 @@ app.get("/resenas", async(req, res)=> {
 // 9. Crear una nueva reseña (CREATE)
 app.post("/resenas", async (req, res)=>{
   try {
+    if (!mongoEstaDisponible()) {
+      return res.status(503).json({
+        mensaje: "MongoDB no está disponible. Verifica MONGO_URI y el acceso desde Render.",
+      });
+    }
     const {producto, cliente, calificacion, comentario, etiquetas, detalles} = req.body
     
     if (!producto || !cliente || !calificacion || !comentario) {
@@ -290,6 +310,11 @@ app.post("/resenas", async (req, res)=>{
 // 10. Actualziar una reseña existente por si _id (UPDATE)
 app.put("/resenas/:id", async (req, res)=> {
   try {
+    if (!mongoEstaDisponible()) {
+      return res.status(503).json({
+        mensaje: "MongoDB no está disponible. Verifica MONGO_URI y el acceso desde Render.",
+      });
+    }
     const id = req.params.id;
     const  { producto, cliente, calificacion, comentario, etiquetas, detalles} = req.body;
     
@@ -328,6 +353,11 @@ app.put("/resenas/:id", async (req, res)=> {
 // 11. Eliminar una reseña por su _id (DELETE)
 app.delete("/resenas/:id", async (req, res) => {
   try {
+    if (!mongoEstaDisponible()) {
+      return res.status(503).json({
+        mensaje: "MongoDB no está disponible. Verifica MONGO_URI y el acceso desde Render.",
+      });
+    }
     const id = req.params.id;
     const resenasEliminada = await Resena.findByIdAndDelete(id);
 
