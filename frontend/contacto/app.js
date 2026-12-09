@@ -1,7 +1,7 @@
 const API_URL = window.location.hostname === "localhost" || 
-                window.location.hostname === "127.0.0.2" ||
-                window.location.hostname === "file:" 
-            ? "https://localhost:3000"
+                window.location.hostname === "127.0.0.1" ||
+                window.location.protocol === "file:" 
+            ? "http://localhost:3000"
             : "https://proyecto-bd-7.onrender.com"
 
 const listaMensajes = document.getElementById("listaMensajes");

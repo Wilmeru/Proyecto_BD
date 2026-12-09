@@ -268,57 +268,134 @@ textarea:focus {
     background-color: #fca5a5;
 }
 
-.lista-resenas {
+.listado-resenas {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-    gap: 15px;
+    grid-template-columns: 1fr;
+    gap: 18px;
 }
 
-.resena {
-    background-color: #f8fafc;
+.tarjeta-resena {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
     border: 1px solid #e2e8f0;
-    border-radius: 10px;
-    padding: 16px;
+    border-radius: 14px;
+    padding: 20px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
 
-.resena-cabecera {
+.tarjeta-resena:hover {
+    transform: translateY(-2px);
+    border-color: #bfdbfe;
+    box-shadow: 0 12px 30px rgba(37, 99, 235, 0.10);
+}
+
+.tarjeta-resena::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 4px;
+    background: linear-gradient(180deg, #2563eb, #38bdf8);
+}
+
+.resena-encabezado {
     display: flex;
     justify-content: space-between;
+    align-items: flex-start;
     gap: 12px;
-    margin-bottom: 8px;
+    margin-bottom: 14px;
 }
 
-.resena h3 {
+.resena-producto {
     color: #0f172a;
-    font-size: 1.05rem;
+    font-size: 1.12rem;
+    font-weight: 700;
+    line-height: 1.3;
 }
 
-.resena-calificacion {
-    color: #d97706;
+.resena-estrellas {
+    flex-shrink: 0;
+    color: #f59e0b;
+    font-size: 1.15rem;
+    letter-spacing: 1px;
     white-space: nowrap;
 }
 
-.resena-cliente,
-.resena-comentario,
-.resena-detalles {
+.resena-cliente {
     color: #64748b;
     font-size: 0.9rem;
-    margin-bottom: 8px;
+    margin-top: 4px;
+}
+
+.resena-comentario {
+    color: #334155;
+    font-size: 0.95rem;
+    line-height: 1.7;
+    margin-bottom: 14px;
+}
+
+.resena-detalles {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.detalle-item {
+    border-radius: 9px;
+    padding: 10px 12px;
+    font-size: 0.86rem;
+    line-height: 1.5;
+}
+
+.detalle-pros {
+    background: #ecfdf5;
+    color: #166534;
+    border: 1px solid #bbf7d0;
+}
+
+.detalle-contras {
+    background: #fff7ed;
+    color: #9a3412;
+    border: 1px solid #fed7aa;
 }
 
 .resena-etiquetas {
     display: flex;
     flex-wrap: wrap;
     gap: 6px;
-    margin: 10px 0;
+    margin: 10px 0 14px;
 }
 
-.etiqueta {
+.etiqueta-mongo {
+    display: inline-flex;
+    align-items: center;
     background-color: #e0e7ff;
     color: #3730a3;
+    border: 1px solid #c7d2fe;
     border-radius: 999px;
-    padding: 4px 8px;
+    padding: 5px 9px;
     font-size: 0.78rem;
+    font-weight: 600;
+}
+
+.resena-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-top: 14px;
+    border-top: 1px solid #e2e8f0;
+}
+
+.resena-meta {
+    color: #94a3b8;
+    font-size: 0.78rem;
+}
+
+.resena-footer .acciones {
+    min-width: 170px;
 }
 
 /* --- Sección Contacto --- */
@@ -352,6 +429,29 @@ textarea:focus {
 @media (max-width: 768px) {
     .panel-tienda {
         grid-template-columns: 1fr;
+    }
+
+    .resena-encabezado,
+    .resena-footer {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .resena-detalles {
+        grid-template-columns: 1fr;
+    }
+
+    .resena-footer .acciones {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .tarjeta-resena {
+        padding: 16px;
+    }
+
+    .resena-estrellas {
+        font-size: 1rem;
     }
 
     .fila-contacto {

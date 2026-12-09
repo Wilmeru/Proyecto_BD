@@ -39,7 +39,7 @@ const resenaSchema = new mongoose.Schema({
     },
     comentario: {
         type: String,
-        requered: true,
+        required: true,
         trim: true,
     },
     etiquetas: {
